@@ -1,0 +1,627 @@
+body {
+    margin: 0;
+    font-family: 'Montserrat', 'Segoe UI', Arial, sans-serif;
+    background: linear-gradient(120deg, #e0eafc 0%, #cfdef3 100%);
+    color: #222;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    left: 0; top: 0; right: 0; bottom: 0;
+    background: url('https://www.transparenttextures.com/patterns/cubes.png');
+    opacity: 0.08;
+    z-index: 0;
+    pointer-events: none;
+}
+
+header.profile-header {
+    text-align: center;
+    background: linear-gradient(90deg, #0f2027 0%, #2c5364 100%);
+    color: #fff;
+    padding: 50px 10px 30px 10px;
+    border-bottom-left-radius: 30px;
+    border-bottom-right-radius: 30px;
+    box-shadow: 0 8px 32px rgba(44,83,100,0.13);
+    position: relative;
+    overflow: hidden;
+}
+
+.main-title {
+    font-size: 3.2rem;
+    margin-bottom: 10px;
+    letter-spacing: 2px;
+    font-weight: 700;
+    text-shadow: 0 2px 12px rgba(44,83,100,0.18);
+    animation: slideDown 1s cubic-bezier(.77,0,.18,1) both;
+}
+
+@keyframes slideDown {
+    from { opacity: 0; transform: translateY(-40px);}
+    to { opacity: 1; transform: translateY(0);}
+}
+
+.profile-img {
+    width: 140px;
+    height: 140px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 5px solid #fff;
+    margin: 18px 0 8px 0;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.18);
+    animation: popIn 1.2s cubic-bezier(.77,0,.18,1) 0.2s both;
+}
+
+@keyframes popIn {
+    0% { transform: scale(0.5); opacity: 0;}
+    80% { transform: scale(1.08);}
+    100% { transform: scale(1); opacity: 1;}
+}
+
+/* Animation pour le nom et le titre du poste */
+.profile-name {
+    font-size: 1.6rem;
+    margin-top: 0;
+    font-weight: 400;
+    letter-spacing: 1px;
+    opacity: 0;
+    animation: fadeInLeft 1.2s 0.3s forwards;
+}
+
+.profile-job {
+    font-size: 1.15rem;
+    font-weight: 500;
+    margin: 8px 0 0 0;
+    letter-spacing: 1px;
+    color: #ffd700;
+    text-shadow: 0 1px 6px rgba(44,83,100,0.13);
+    opacity: 0;
+    animation: fadeInRight 1.2s 0.7s forwards;
+}
+
+@keyframes fadeInLeft {
+    from { opacity: 0; transform: translateX(-60px);}
+    to { opacity: 1; transform: translateX(0);}
+}
+
+@keyframes fadeInRight {
+    from { opacity: 0; transform: translateX(60px);}
+    to { opacity: 1; transform: translateX(0);}
+}
+
+.profile-description {
+    max-width: 700px;
+    margin: 38px auto 0 auto;
+    background: #fff;
+    border-radius: 18px;
+    box-shadow: 0 2px 18px rgba(44,83,100,0.10);
+    padding: 28px 30px;
+    font-size: 1.18rem;
+    color: #2c5364;
+    text-align: center;
+    line-height: 1.7;
+    animation: fadeIn 1.2s both;
+}
+
+.footer-creations {
+    text-align: center;
+    padding: 28px 0 18px 0;
+    background: linear-gradient(90deg, #2c5364 0%, #0f2027 100%);
+    color: #fff;
+    font-size: 1.4rem;
+    letter-spacing: 1px;
+    margin: 38px 0 0 0;
+    border-top-left-radius: 24px;
+    border-top-right-radius: 24px;
+    box-shadow: 0 2px 18px rgba(44,83,100,0.10);
+    animation: fadeIn 1.2s both;
+}
+
+main {
+    max-width: 1200px;
+    margin: 32px auto 0 auto;
+    padding: 0 20px;
+}
+
+.portfolio-section {
+    margin-bottom: 48px;
+    background: #fff;
+    border-radius: 22px;
+    box-shadow: 0 2px 18px rgba(44,83,100,0.10);
+    padding: 32px 24px;
+    opacity: 0;
+    transform: translateY(60px);
+    transition: all 0.8s cubic-bezier(.77,0,.18,1);
+}
+
+.portfolio-section.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.portfolio-section h2 {
+    margin-top: 0;
+    color: #2c5364;
+    font-size: 1.7rem;
+    letter-spacing: 1px;
+    border-left: 5px solid #2c5364;
+    padding-left: 14px;
+    margin-bottom: 22px;
+    font-weight: 700;
+}
+
+.portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 28px;
+}
+
+.portfolio-item {
+    background: #f2f6fa;
+    border-radius: 14px;
+    box-shadow: 0 1px 8px rgba(44,83,100,0.07);
+    padding: 16px 12px 18px 12px;
+    text-align: center;
+    transition: transform 0.25s cubic-bezier(.77,0,.18,1), box-shadow 0.25s;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+}
+
+.portfolio-item::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: linear-gradient(120deg,rgba(44,83,100,0.04),rgba(44,83,100,0.09));
+    opacity: 0;
+    transition: opacity 0.3s;
+    z-index: 1;
+}
+
+.portfolio-item:hover {
+    transform: translateY(-10px) scale(1.045) rotate(-1deg);
+    box-shadow: 0 8px 32px rgba(44,83,100,0.18);
+    z-index: 2;
+}
+
+.portfolio-item:hover::before {
+    opacity: 1;
+}
+
+.portfolio-item img {
+    width: 100%;
+    max-width: 200px;
+    height: 130px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    box-shadow: 0 2px 12px rgba(44,83,100,0.10);
+    transition: transform 0.4s cubic-bezier(.77,0,.18,1);
+    z-index: 2;
+    position: relative;
+}
+
+.portfolio-item:hover img {
+    transform: scale(1.13) rotate(2deg);
+}
+
+.portfolio-item span {
+    display: block;
+    font-size: 1.07rem;
+    color: #2c5364;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    z-index: 2;
+    position: relative;
+}
+
+/* Modal animée */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0; top: 0; right: 0; bottom: 0;
+    background: rgba(0,0,0,0.75);
+    align-items: center;
+    justify-content: center;
+    animation: fadeIn 0.5s;
+}
+
+.modal-content {
+    background: #fff;
+    border-radius: 18px;
+    padding: 36px 28px 22px 28px;
+    max-width: 95vw;
+    width: 850px;
+    max-height: 92vh;
+    box-shadow: 0 12px 48px rgba(44,83,100,0.25);
+    position: relative;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    animation: modalPop 0.5s cubic-bezier(.77,0,.18,1);
+}
+
+@keyframes modalPop {
+    0% { transform: scale(0.7) translateY(60px); opacity: 0;}
+    80% { transform: scale(1.05);}
+    100% { transform: scale(1) translateY(0); opacity: 1;}
+}
+
+.modal-img {
+    max-width: 100%;
+    max-height: 65vh;
+    border-radius: 12px;
+    margin-bottom: 18px;
+    box-shadow: 0 2px 18px rgba(44,83,100,0.10);
+    animation: fadeIn 0.7s;
+}
+
+.modal-title {
+    font-size: 1.25rem;
+    color: #2c5364;
+    margin: 0;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+.modal-close {
+    position: absolute;
+    top: 16px;
+    right: 22px;
+    font-size: 2.2rem;
+    color: #2c5364;
+    cursor: pointer;
+    font-weight: bold;
+    transition: color 0.2s;
+    z-index: 2;
+}
+
+.modal-close:hover {
+    color: #e74c3c;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0;}
+    to { opacity: 1;}
+}
+
+/* Animations utilitaires */
+.animate-fadein {
+    opacity: 0;
+    animation: fadeIn 1.2s forwards;
+}
+.animate-pop {
+    opacity: 0;
+    animation: popIn 1.2s 0.2s forwards;
+}
+.animate-up {
+    opacity: 0;
+    transform: translateY(60px);
+}
+
+/* Sections supplémentaires */
+.about-section, .services-section {
+    max-width: 800px;
+    margin: 40px auto 0 auto;
+    background: #fff;
+    border-radius: 18px;
+    box-shadow: 0 2px 18px rgba(44,83,100,0.10);
+    padding: 28px 30px 34px 30px;
+    text-align: center;
+}
+.about-section h2, .services-section h2 {
+    color: #2c5364;
+    margin-bottom: 18px;
+    font-size: 1.3rem;
+    letter-spacing: 1px;
+}
+.contact-mail {
+    display: inline-block;
+    margin-top: 18px;
+    color: #2c5364;
+    font-weight: bold;
+    text-decoration: underline;
+    font-size: 1.1rem;
+}
+.services-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 24px;
+    margin-top: 18px;
+}
+.service {
+    background: #f2f6fa;
+    border-radius: 12px;
+    box-shadow: 0 1px 6px rgba(44,83,100,0.06);
+    padding: 18px 16px;
+    width: 210px;
+    min-width: 180px;
+    text-align: center;
+    transition: transform 0.2s;
+}
+.service-icon {
+    font-size: 2.2rem;
+    display: block;
+    margin-bottom: 8px;
+}
+.service h3 {
+    margin: 0 0 8px 0;
+    color: #2c5364;
+    font-size: 1.1rem;
+}
+.service p {
+    font-size: 0.98rem;
+    color: #444;
+}
+.footer-social {
+    margin: 18px 0 8px 0;
+}
+.footer-social a img {
+    filter: grayscale(1) brightness(0.7);
+    transition: filter 0.2s;
+}
+.footer-social a:hover img {
+    filter: none;
+}
+.footer-copyright {
+    color: #fff;
+    font-size: 0.95rem;
+    margin-top: 10px;
+    opacity: 0.7;
+}
+
+/* Bouton CV */
+.cv-btn {
+    display: inline-block;
+    margin-top: 18px;
+    padding: 13px 32px;
+    background: linear-gradient(90deg, #2c5364 0%, #0f2027 100%);
+    color: #fff;
+    border-radius: 30px;
+    font-weight: 700;
+    font-size: 1.08rem;
+    text-decoration: none;
+    box-shadow: 0 4px 16px rgba(44,83,100,0.13);
+    letter-spacing: 1px;
+    border: none;
+    transition: background 0.3s, transform 0.2s, box-shadow 0.2s;
+    position: relative;
+    overflow: hidden;
+}
+.cv-btn::after {
+    content: "⬇";
+    margin-left: 10px;
+    font-size: 1.1em;
+    vertical-align: middle;
+    transition: transform 0.3s;
+}
+.cv-btn:hover {
+    background: linear-gradient(90deg, #0f2027 0%, #2c5364 100%);
+    transform: scale(1.06) translateY(-2px);
+    box-shadow: 0 8px 32px rgba(44,83,100,0.18);
+}
+.cv-btn:hover::after {
+    transform: translateY(3px) scale(1.2);
+}
+
+/* Section Contact rapide */
+.contact-section {
+    max-width: 700px;
+    margin: 40px auto 0 auto;
+    background: #fff;
+    border-radius: 18px;
+    box-shadow: 0 2px 18px rgba(44,83,100,0.10);
+    padding: 28px 30px 34px 30px;
+    text-align: center;
+    animation: fadeIn 1.2s both;
+}
+
+.contact-section h2 {
+    color: #2c5364;
+    margin-bottom: 18px;
+    font-size: 1.3rem;
+    letter-spacing: 1px;
+    font-weight: 700;
+}
+
+.whatsapp-btn {
+    display: inline-flex;
+    align-items: center;
+    background: linear-gradient(90deg, #25d366 0%, #128c7e 100%);
+    color: #fff;
+    font-weight: 600;
+    padding: 13px 32px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-size: 1.08rem;
+    box-shadow: 0 4px 16px rgba(44,83,100,0.13);
+    letter-spacing: 1px;
+    border: none;
+    transition: background 0.3s, transform 0.2s, box-shadow 0.2s;
+    margin-top: 12px;
+    position: relative;
+    overflow: hidden;
+    gap: 10px;
+}
+
+.whatsapp-btn img {
+    width: 24px;
+    height: 24px;
+    margin-right: 8px;
+    filter: drop-shadow(0 2px 6px rgba(44,83,100,0.10));
+    transition: transform 0.3s;
+}
+
+.whatsapp-btn:hover {
+    background: linear-gradient(90deg, #128c7e 0%, #25d366 100%);
+    transform: scale(1.06) translateY(-2px);
+    box-shadow: 0 8px 32px rgba(44,83,100,0.18);
+}
+
+.whatsapp-btn:hover img {
+    transform: scale(1.18) rotate(-8deg);
+}
+
+/* Responsive */
+@media (max-width: 1100px) {
+    main {
+        max-width: 98vw;
+        padding: 0 2vw;
+    }
+    .portfolio-grid {
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 18px;
+    }
+    .skills-section,
+    .profile-description,
+    .contact-section {
+        max-width: 96vw;
+        padding: 18px 2vw;
+    }
+}
+
+@media (max-width: 900px) {
+    .modal-content { width: 98vw; }
+    .portfolio-grid { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
+}
+@media (max-width: 800px) {
+    .main-title {
+        font-size: 2.1rem;
+    }
+    .profile-img {
+        width: 90px;
+        height: 90px;
+    }
+    .portfolio-section {
+        padding: 18px 6px;
+    }
+    .portfolio-item img {
+        max-width: 120px;
+        height: 80px;
+    }
+    .modal-content {
+        width: 98vw;
+        padding: 1rem 0.5rem 1rem 0.5rem;
+    }
+}
+@media (max-width: 600px) {
+    .main-title {
+        font-size: 1.3rem;
+    }
+    .profile-header {
+        padding: 24px 2vw 18px 2vw;
+        border-bottom-left-radius: 16px;
+        border-bottom-right-radius: 16px;
+    }
+    .profile-img {
+        width: 64px;
+        height: 64px;
+    }
+    .profile-name, .profile-job {
+        font-size: 1rem;
+    }
+    .cv-btn {
+        font-size: 0.95rem;
+        padding: 8px 16px;
+    }
+    .skills-section,
+    .profile-description,
+    .contact-section {
+        padding: 12px 4vw;
+        font-size: 0.98rem;
+    }
+    .portfolio-section h2,
+    .skills-section h2,
+    .contact-section h2 {
+        font-size: 1.1rem;
+        padding-left: 6px;
+    }
+    .portfolio-grid {
+        grid-template-columns: 1fr;
+        gap: 1.2rem;
+    }
+    .portfolio-item img {
+        max-width: 98vw;
+        height: 38vw;
+        min-height: 60px;
+    }
+    .modal-content {
+        width: 99vw;
+        padding: 0.5rem 0.2rem 0.5rem 0.2rem;
+    }
+    .footer-creations {
+        font-size: 1rem;
+        padding: 18px 0 10px 0;
+        border-top-left-radius: 12px;
+        border-top-right-radius: 12px;
+    }
+    .footer-contact {
+        font-size: 0.95rem;
+    }
+}
+
+.skills-section {
+    max-width: 700px;
+    margin: 40px auto 0 auto;
+    background: #fff;
+    border-radius: 18px;
+    box-shadow: 0 2px 18px rgba(44,83,100,0.10);
+    padding: 32px 30px 38px 30px;
+    text-align: center;
+    animation: fadeIn 1.2s both;
+}
+.skills-section h2 {
+    color: #2c5364;
+    margin-bottom: 28px;
+    font-size: 1.5rem;
+    letter-spacing: 1px;
+    font-weight: 700;
+}
+.skills-list {
+    margin-top: 10px;
+}
+.skill {
+    margin-bottom: 28px;
+    text-align: left;
+    position: relative;
+}
+.skill-title {
+    display: inline-block;
+    font-weight: 700;
+    color: #2c5364;
+    font-size: 1.13rem;
+    margin-bottom: 2px;
+}
+.skill-desc {
+    display: block;
+    color: #444;
+    font-size: 1.01rem;
+    margin-bottom: 8px;
+    margin-left: 2px;
+}
+.skill-bar {
+    background: #e0eafc;
+    border-radius: 8px;
+    height: 14px;
+    margin-top: 2px;
+    overflow: hidden;
+    box-shadow: 0 1px 6px rgba(44,83,100,0.06);
+}
+.skill-level {
+    background: linear-gradient(90deg, #2c5364 0%, #0f2027 100%);
+    height: 100%;
+    width: 0;
+    border-radius: 8px;
+    transition: width 1.5s cubic-bezier(.77,0,.18,1);
+    box-shadow: 0 2px 8px rgba(44,83,100,0.07);
+}
+
+/* Animation des barres au scroll */
+.skills-section.visible .skill-level {
+    /* width déjà définie en inline, donc juste transition */
+}
